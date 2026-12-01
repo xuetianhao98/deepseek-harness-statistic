@@ -36,7 +36,9 @@
 
 ## 安装与验证记录（2026-12-01）
 
-- `plugin_manager` `install_bundle`，target 为本目录绝对路径 → `application: applied`，`warnings: []`；profile `web` 中以目录链接方式安装，`packageResult` 显示 `deepseek-harness-statistic <- ../../../dsh_plugins/deepseek-harness-statistic`。
+- **当前安装方式**：profile `web` 的 `package.json` 依赖为 `"deepseek-harness-statistic": "github:xuetianhao98/deepseek-harness-statistic"`（不带 ref），`pnpm-lock.yaml` 固定到解析时的默认分支提交。最近一次重装解析到 `22b3570`（version `1.1.0`），装进 `node_modules/deepseek-harness-statistic` 的是发布包内容（`files` 清单：`index.js`、`client.js`、`lib`、`cordis.patch.yml`、`locale`、`docs`、`icon.svg`、`README.md`），**不含 `dsh_docs/`**——只改文档不必重装。
+- **更新流程**：先 commit + push，再 `plugin_manager`：`remove_bundle`（删依赖 + 摘 bundle 层）→ `install_bundle`，target 传 `github:xuetianhao98/deepseek-harness-statistic`，结果 `application: applied`、`warnings: []`、`version: 1.1.0`。**不能对已安装的包直接再 `install_bundle`**：live profile（存在 `hmr`）下会以 `already-installed` 拒绝，所以必须走“先移除再安装”。
+- 想让本地改动即时生效（不重装）时，把依赖改成目录链接：`install_bundle` 的 target 传本目录绝对路径，profile 依赖会变成 `link:/home/dr/dsh_plugins/deepseek-harness-statistic`。首次安装曾用过这种方式（`packageResult` 显示 `... <- ../../../dsh_plugins/deepseek-harness-statistic`），后来改成 GitHub 依赖。
 - Inspect（`Config.listConfigs`，name 过滤）只看到该包一条 row，`status: absent` 表示插件没有导出 `Config` schema（配置在 `normalizeConfig` 中归一化，这是预期状态）。
-- Client 侧 Inspect（`Slots.listSubTree`）确认：`sidebar.panellist` 占据者中出现 `statistic`（order 40，active），`main` 占据者中出现 `statistic`（active）。
+- Client 侧 Inspect（`Slots.listSubTree`）确认：`sidebar.panellist` 占据者中出现 `statistic`（order 40，active），`main` 占据者中出现 `statistic`（active）；重装只换了包内容与版本，row / 插槽声明未变。
 - 路由确认：`GET /statistic/api/health` 已挂载（命令行无凭证访问返回 401，见 `host/http-api.md`）。

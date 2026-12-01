@@ -19,7 +19,7 @@
 开发环境 / 运行环境：
 
 - DSH 0.2.2-rc.5（profile `web`），Node v24.20.0。
-- 插件以 bundle 形式安装：`plugin_manager` 的 `install_bundle` 指向本目录，profile 中的安装为目录链接（linked checkout），改动本目录即生效于该 profile（Client 半改动需要刷新页面 / 重启 Host 重新加载模块）。
+- 插件以 bundle 形式安装：profile `web` 的 `package.json` 依赖是 `github:xuetianhao98/deepseek-harness-statistic`，`pnpm-lock.yaml` 固定到具体提交；更新走 `plugin_manager` 的 `remove_bundle` + `install_bundle`（重新解析默认分支 HEAD），`dsh_docs` 不在发布包的 `files` 里，所以只改文档不需要重装。**本地改动不会自动进入 profile**：要先 commit + push 再重装，当前安装的提交见 `packaging/bundle-and-display.md`；Client 半改动生效还需刷新页面。
 
 ## 2. 项目结构
 
