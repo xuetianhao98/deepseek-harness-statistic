@@ -7,7 +7,7 @@
 - 模块：`window.__ModuleLoader__.load({ id: 'deepseek-harness-statistic', factory(require) { ... } })`，React 通过 `require('react')` 取得；不引入任何 `@deepseek-ai/*` 包。
 - `inject: ['slots', 'locale', 'theme']`。
 - `apply(ctx)` 中三个 `ctx.effect`：
-  1. `ctx.locale.register(NS, { zh, en })` —— `NS = 'deepseekHarnessStatistic'`，双语各 58 个 key。
+  1. `ctx.locale.register(NS, { zh, en })` —— `NS = 'deepseekHarnessStatistic'`，双语各 56 个 key。
   2. `ctx.theme.overrideTokens('deepseek-harness-statistic', HEAT_TOKENS)` —— 热力图 5 级色阶的 light/dark 成对取值；服务不存在时跳过，CSS 回退值仍可渲染。
   3. 注入 `<style data-plugin-css="deepseek-harness-statistic">`，卸载时移除。
 - 插槽：
@@ -29,14 +29,13 @@ StatisticPage ──useSyncExternalStore──> feed (module level)
 
 ## 页面结构（自上而下）
 
-1. **Header**：标题（`page.title`）、一行副标题（说明数据来自本机会话日志、只统计已写入日志的 usage）、`更新于 Ns` 相对时间（由 `generatedAt` 计算，1s tick）、刷新按钮（`?refresh=1`，刷新期间禁用）。
+1. **Header**：标题（`page.title`）、`更新于 Ns` 相对时间（由 `generatedAt` 计算，1s tick）、刷新按钮（`?refresh=1`，刷新期间禁用）。
 2. **Meta 行**：`scope.providers` 非空时先显示“仅统计 {providers} 的用量”（默认 `deepseek-account`，说明这些数字不含第三方路由）；随后是已统计会话数；`coverage.failed > 0` 时用错误色提示；`coverage.scanning` 时显示“正在扫描会话日志…”。
 3. **过期横幅**：`generatedAt` 超过 90s 未更新时提示数据可能过期。
 4. **错误横幅**：错误标题 + 消息 + 重试按钮（`role="alert"`）。
 5. **首次加载骨架**：三个灰块（`role="status"`）+ 一行说明“正在读取本机会话日志，首次打开可能需要几秒…”（`state.firstScan`）。
 6. **热力图区**：滚动窗口为最近 120 天（17–18 列、24px 格子）；标题 + 一行可见说明（`近 120 天 · 周一为首日 · {时区}`），右上角不放色阶图例；栅格本身见 `client/heatmap.md`。
 7. **周期汇总区**：蓝色 Tab（全周期 / 本月 / 本周 / 当天）+ 只展示选中周期的统计数字与环形图，见下。
-8. **页脚说明**：轮询与手动刷新的行为说明。
 
 ## 周期汇总区：Tab + 环形图
 

@@ -98,8 +98,6 @@ window.__ModuleLoader__.load({
     const ZH = {
       'panel.title': 'Token 用量',
       'page.title': 'Token 用量',
-      'page.subtitle': '数据来自本机各会话的日志，只统计已经写入日志的 token 用量。',
-      'page.note': '页面每 30 秒读取一次快照；点「刷新」会重新扫描本机会话日志。',
       'action.refresh': '刷新',
       'action.refreshing': '刷新中…',
       'action.retry': '重试',
@@ -159,8 +157,6 @@ window.__ModuleLoader__.load({
     const EN = {
       'panel.title': 'Token usage',
       'page.title': 'Token usage',
-      'page.subtitle': 'Numbers come from this machine\'s session logs; only usage already written to a log is counted.',
-      'page.note': 'The page reads a snapshot every 30 seconds; Refresh rescans the local session logs.',
       'action.refresh': 'Refresh',
       'action.refreshing': 'Refreshing…',
       'action.retry': 'Retry',
@@ -227,7 +223,6 @@ window.__ModuleLoader__.load({
 .dhs-header { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 14px; }
 .dhs-header-text { min-width: 0; }
 .dhs-title { margin: 0; font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
-.dhs-subtitle { margin: 6px 0 0; color: var(--dsw-alias-label-secondary); font-size: 13px; }
 .dhs-updated { margin: 4px 0 0; color: var(--dsw-alias-label-tertiary); font-size: 12px; font-variant-numeric: tabular-nums; }
 .dhs-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 
@@ -345,7 +340,6 @@ body[data-ds-dark-theme] .dhs-slice-4 { --dhs-slice: var(--dhs-slice-4, #5481e8)
 body[data-ds-dark-theme] .dhs-slice-5 { --dhs-slice: var(--dhs-slice-5, #456fd6); }
 
 .dhs-empty { margin: 0; padding: 20px 0; color: var(--dsw-alias-label-tertiary); font-size: 13px; }
-.dhs-note { margin: 28px 0 0; color: var(--dsw-alias-label-tertiary); font-size: 12px; }
 .dhs-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (max-width: 720px) {
@@ -1040,7 +1034,6 @@ body[data-ds-dark-theme] .dhs-slice-5 { --dhs-slice: var(--dhs-slice-5, #456fd6)
           h('header', { className: 'dhs-header', 'data-window-drag': true },
             h('div', { className: 'dhs-header-text' },
               h('h1', { className: 'dhs-title' }, t('page.title')),
-              h('p', { className: 'dhs-subtitle' }, t('page.subtitle')),
               snapshot ? h('p', { className: 'dhs-updated', title: updatedTitle }, updatedLabel(t, ageSeconds, snapshot.generatedAt)) : null),
             h('div', { className: 'dhs-actions' },
               h('button', {
@@ -1087,9 +1080,7 @@ body[data-ds-dark-theme] .dhs-slice-5 { --dhs-slice: var(--dhs-slice-5, #456fd6)
             : null,
           snapshot
             ? h(SummarySection, { snapshot, t })
-            : null,
-
-          snapshot ? h('p', { className: 'dhs-note' }, t('page.note')) : null));
+            : null));
     }
 
     // ---- Sidebar icon -----------------------------------------------------
