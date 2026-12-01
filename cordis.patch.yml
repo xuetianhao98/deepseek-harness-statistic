@@ -1,0 +1,9 @@
+- insert:
+    - id: deepseek-harness-statistic
+      name: 'deepseek-harness-statistic'
+      config:
+        refreshSeconds: 60
+        # Only usage billed to the DeepSeek account is counted; add other
+        # provider ids here, or use an empty list to count every provider.
+        includeProviders:
+          - deepseek-account

@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Token usage",
+    "description": "Shows your DeepSeek Harness token usage as a Git-style daily heatmap, with all-time, this month, this week, and today totals plus a per-model breakdown. Open it from the sidebar chart entry; the counts come from the usage reported in each session's log, so a turn that is still streaming appears once its log commits. Everything is read locally from your own session logs and no network request leaves the machine.",
+    "detail": "docs/DETAIL.md"
+  }
+}

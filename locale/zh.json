@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Token 用量",
+    "description": "以 Git 热力图风格展示你在 DeepSeek Harness 中的 token 用量，并在下方分别列出全周期、本月、本周、当天的总用量与分模型用量。从侧边栏的用量入口打开；数据取自各会话日志中记录的 usage，正在进行的回合会在日志提交后计入。全部读取本机会话日志，不会发起任何网络请求。",
+    "detail": "docs/DETAIL.zh.md"
+  }
+}

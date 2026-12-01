@@ -1,0 +1,8 @@
+# NOTICE — DeepSeek Harness 问题与约束
+# 本文件由 dsh_docs_notice 根据本地 DSH 版本从规范源生成，请勿手工编辑。
+# 规范源：https://raw.githubusercontent.com/xuetianhao98/dsh_docs/main/dsh_docs/NOTICE
+# 本地 DSH 版本：0.2.2-rc.5
+# status=current 表示适用于当前版本；status=verify 表示来自更低版本，需要在当前版本验证是否仍存在。
+# 格式：每行一条，字段用 " | " 分隔，键与值用 "=" 连接。
+
+version=0.2.2-rc.5 | status=current | title=credential-name-charset | description=credential names 只允许小写字母、数字和横线；使用下划线等其它字符会导致 DSH 无法启动，插件开发时须使用合法名称

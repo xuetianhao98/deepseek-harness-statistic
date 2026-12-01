@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" role="img" aria-label="Token usage heatmap">
+  <g fill="#bcd4ff">
+    <rect x="2.6" y="5.85" width="4.8" height="4.8" rx="1.1" />
+  </g>
+  <g fill="#a8c7ff">
+    <rect x="9.1" y="5.85" width="4.8" height="4.8" rx="1.1" />
+    <rect x="28.6" y="5.85" width="4.8" height="4.8" rx="1.1" />
+    <rect x="2.6" y="12.35" width="4.8" height="4.8" rx="1.1" />
+    <rect x="2.6" y="18.85" width="4.8" height="4.8" rx="1.1" />
+    <rect x="15.6" y="25.35" width="4.8" height="4.8" rx="1.1" />
+  </g>
+  <g fill="#7aa7ff">
+    <rect x="15.6" y="5.85" width="4.8" height="4.8" rx="1.1" />
+    <rect x="22.1" y="12.35" width="4.8" height="4.8" rx="1.1" />
+    <rect x="28.6" y="25.35" width="4.8" height="4.8" rx="1.1" />
+    <rect x="9.1" y="18.85" width="4.8" height="4.8" rx="1.1" />
+  </g>
+  <g fill="#4d86f7">
+    <rect x="22.1" y="5.85" width="4.8" height="4.8" rx="1.1" />
+    <rect x="9.1" y="12.35" width="4.8" height="4.8" rx="1.1" />
+    <rect x="15.6" y="18.85" width="4.8" height="4.8" rx="1.1" />
+    <rect x="28.6" y="18.85" width="4.8" height="4.8" rx="1.1" />
+  </g>
+  <g fill="#2f6bf0">
+    <rect x="28.6" y="12.35" width="4.8" height="4.8" rx="1.1" />
+    <rect x="22.1" y="18.85" width="4.8" height="4.8" rx="1.1" />
+    <rect x="22.1" y="25.35" width="4.8" height="4.8" rx="1.1" />
+  </g>
+  <g fill="#1d4ed8">
+    <rect x="15.6" y="12.35" width="4.8" height="4.8" rx="1.1" />
+    <rect x="9.1" y="25.35" width="4.8" height="4.8" rx="1.1" />
+  </g>
+  <g fill="#173fa8">
+    <rect x="2.6" y="25.35" width="4.8" height="4.8" rx="1.1" />
+  </g>
+</svg>
