@@ -1,6 +1,6 @@
 {
   "name": "deepseek-harness-statistic",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Token usage in the DSH sidebar: a Git-style daily heatmap with all-time, monthly, weekly, and today totals plus a per-model breakdown.",
   "type": "module",
