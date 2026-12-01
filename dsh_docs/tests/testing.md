@@ -40,3 +40,4 @@ node --check index.js lib/*.js client.js   # 语法检查（无构建步骤）
 4. 用桩 `req/res` 驱动 `registerApi` 的 handler，核对 `health` / `overview` / 404 / 405 与响应头。
 5. 安装后通过 Inspect 确认 `sidebar.panellist` 与 `main` 中 `statistic` 占据者存在且 `active`。
 6. 浏览器中打开一次页面（首次会经历骨架 → 数据），确认热力图、四行汇总、刷新按钮、暗色模式正常；无浏览器控制时需明确报告“渲染未由代理验证”。
+7. 环形图闭环：段数 = 图例模型数，间隙数 = 模型数 − 1，起点/终点在 12 点方向严格相接；单模型时为整圈无间隙。两模型且占比悬殊（如 99.47% / 0.53%）时最容易暴露“12 点被多切出一道空白”的问题，改 `buildSlices` 后必须用这种数据复核。几何可脱离浏览器验证：`client.js` 里 `buildSlices` 是纯函数，把它的源码截出来配 `DONUT_CIRCUMFERENCE` 求值，检查 `首段 offset === 0`、`末段 offset + draw === 周长`、`间隙数 === 行数 − 1`。

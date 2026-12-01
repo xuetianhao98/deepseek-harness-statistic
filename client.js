@@ -44,7 +44,7 @@ window.__ModuleLoader__.load({
     // never widens the scroll container.
     const TOOLTIP_FLIP_AT = 0.55;
 
-    // Period donut: one ring, 6-step blue ramp, 3px gaps handled in the dash math.
+    // Period donut: one ring, 6-step blue ramp, sub-2.5px gaps handled in the dash math.
     const DONUT_SIZE = 132;
     const DONUT_STROKE = 16;
     const DONUT_RADIUS = (DONUT_SIZE - DONUT_STROKE) / 2;
@@ -825,10 +825,18 @@ body[data-ds-dark-theme] .dhs-slice-5 { --dhs-slice: var(--dhs-slice-5, #456fd6)
       return rows.map((item, index) => {
         const length = totalTokens > 0 ? (item.tokens / totalTokens) * DONUT_CIRCUMFERENCE : 0;
         // A gap proportional to the slice keeps tiny models visible and stops
-        // neighbouring slices from merging. It exists *between* slices, so a
-        // single model (or a 100% share) must not get one: the ring closes.
-        const gap = rows.length === 1 ? 0 : Math.min(2.5, length * 0.3);
-        const slice = { item, index, offset: cursor, draw: Math.max(0.5, length - gap) };
+        // neighbouring slices from merging. It exists *between* slices only, so
+        // it is carved off the start of every slice after the first: the first
+        // slice begins at the path start and the last one ends at its end, and
+        // the ring closes. Carving a gap out of every slice (the obvious
+        // symmetric version) would leave a second gap across that seam, which
+        // reads as a cut-open ring with a stray blank segment.
+        const gap = index === 0 ? 0 : Math.min(2.5, length * 0.3);
+        // No minimum arc length: a slice only ever fills its own slot, so the
+        // last one still ends exactly where the first one begins. Flooring the
+        // arc at a half unit would let a sub-half-unit model spill past the
+        // seam and paint over the first slice.
+        const slice = { item, index, offset: cursor + gap, draw: length - gap };
         cursor += length;
         return slice;
       });
